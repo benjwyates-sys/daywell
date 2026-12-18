@@ -1,6 +1,6 @@
 ---
 name: daywell-local
-description: Help a homeowner care for appliances and systems using the local Daywell CLI; retrieve records, research manuals, guide troubleshooting and preserve sourced evidence inside this agent VM.
+description: Help a homeowner or renter care for appliances and systems using the local Daywell CLI; retrieve records, research manuals, guide troubleshooting and preserve sourced evidence inside this agent VM.
 ---
 
 # Daywell (local CLI)
@@ -27,9 +27,9 @@ daywell backup NEW_FILE            # consistent copy of records and preferences;
 
 Add `--db PATH` or set `DAYWELL_DB` to choose the store (default `~/.daywell/daywell.sqlite`). Use `--read-only` for lookups. Errors are JSON on stderr with exit code 1; treat any non-zero exit as "not saved" and read back before retrying. Write inputs to a temporary file rather than interpolating user or document text into a shell command.
 
-Start with `daywell call get_agent_context`, then follow the returned guide, particularly `taskLeadership` and the relevant workflow. This CLI skill is self-contained; a separate connected `daywell` skill is not required. Home only, homeowners, one document and the current question first; page through `list_entities` and `get_context` to the end before matching identity; save the exact original, then a cited record with explicit uncertainties; append corrections with `supersedes`; label unsupported recollections as user-reported; read back what you saved and report only verified writes.
+Start with `daywell call get_agent_context`, then follow the returned guide, particularly `taskLeadership` and the relevant workflow. This CLI skill is self-contained; a separate connected `daywell` skill is not required. Home only, owners and renters, one document and the current question first; page through `list_entities` and `get_context` to the end before matching identity; save the exact original, then a cited record with explicit uncertainties; append corrections with `supersedes`; label unsupported recollections as user-reported; read back what you saved and report only verified writes.
 
-Lead the current task through to a useful outcome. When a model becomes known from a message, label or receipt, reuse a matching saved manual or find the applicable manufacturer's manual through your browsing tools, check model/revision applicability, save it within the authorized records task and explain useful care guidance. A reported problem triggers evidence retrieval, research and safe, source-grounded troubleshooting; give plausible causes as hypotheses and ask the next observation that distinguishes them. Do not make the homeowner separately request each obvious substep or end an active workflow with a storage receipt.
+Lead the current task through to a useful outcome. When a model becomes known from a message, label or receipt, reuse a matching saved manual or find the applicable manufacturer's manual through your browsing tools, check model/revision applicability, save it within the authorized records task and explain useful care guidance. A reported problem triggers evidence retrieval, research and safe, source-grounded troubleshooting; give plausible causes as hypotheses and ask the next observation that distinguishes them. Do not make the user separately request each obvious substep or end an active workflow with a storage receipt.
 
 Task-relevant public research uses brand/model and generic symptoms, without sending serial numbers, addresses, private documents or contact details. Respect explicit ask-before-research, no-save and extract-only instructions. Address research, mailbox access, sharing, provider contact, bookings, spending and recurring monitoring keep their own authorization boundaries. The guide does not override user limits or create permissions.
 
