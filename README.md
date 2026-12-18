@@ -1,6 +1,6 @@
 # Daywell
 
-Local-first home records for your AI agent. Daywell keeps a homeowner's appliance and system records as **exact original documents** (receipts, warranties, label photos), **sourced facts** that cite those originals, explicit uncertainty, and an append-only correction history, in a SQLite file your agent reaches through a CLI.
+Local-first home records for your AI agent. Daywell keeps a household's appliance and system records, for homeowners and renters alike, as **exact original documents** (receipts, warranties, label photos), **sourced facts** that cite those originals, explicit uncertainty, and an append-only correction history, in a SQLite file your agent reaches through a CLI.
 
 Your agent does the reading and reasoning. Daywell stores what it supplies, validates shape and references (not truth), and never calls a model, runs OCR, reads email or books anything.
 
