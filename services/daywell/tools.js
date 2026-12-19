@@ -27,7 +27,7 @@ export function nextHomeQuestion(preferences, guide = agentGuide) {
     if (!done.has(stage)) return { stage, question: {
       ownership: "Do you own or rent the home you live in?",
       properties: setup?.tenure === "own" ? "Do you own multiple homes?" : "Is this the only home you’d like to track, or do you own any other homes?",
-      addresses: setup?.propertyIds?.length ? "Are there any other homes you’d like to add, and what are their addresses or nicknames?" : "What is the address of the home you’d like to start with? You can use a nickname or skip the address. We’ll add any other homes next.",
+      addresses: setup?.propertyIds?.length ? "Are there any other homes you’d like to add, and what are their addresses or nicknames?" : setup?.multipleHomes === "yes" ? "What is the address of the home you’d like to start with? You can use a nickname or skip the address. We’ll add any other homes next." : "What is the address of the home you’d like to start with? You can use a nickname or skip the address.",
       property_context: setup?.propertyIds?.length && !setup?.deferredSteps?.includes("addresses") ? "Would you like me to look up public information about this address to tailor the next questions? That shares the address with an external source; we can also use what you already know." : "What kind of home do you live in, and is there anything that needs attention? We can start from what you know without an address lookup.",
     }[stage], action: guide.onboarding.stages.find(s => s.stage === stage).action, card: guide.onboarding.cards?.[stage] ?? null };
   }

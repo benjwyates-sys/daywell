@@ -86,18 +86,18 @@ export const agentGuide = {
       "rules": "Ask in batched cards, not one typed question per turn: at most 4 questions per card, at most 4 options per choice question. Every choice card also offers Not sure, Skip and Pause, which are answers, not failures. Use the client's native choice widget when its tool list has one; otherwise send the plain-text form and accept the one-character replies in plainText.keys. Never answer with an 'invalid input' message; treat unmatched text as the user's own words. Echo what you understood in one line. Tapped answers are user-reported, never document-supported facts. Daywell stores and serves card definitions; it never interprets an answer.",
       "ownership": {
         "id": "home_start",
-        "version": 1,
+        "version": 2,
         "title": "Your home",
         "questions": [
           {
             "id": "ownership",
-            "prompt": "Do you own this home?",
+            "prompt": "Do you own or rent this home?",
             "kind": "single",
             "options": [
-              { "id": "own_one", "label": "Yes, just this one", "homeSetup": { "tenure": "own", "multipleHomes": "no" } },
-              { "id": "own_multiple", "label": "Yes, and I own others", "homeSetup": { "tenure": "own", "multipleHomes": "yes" } },
-              { "id": "other_home_only", "label": "No, but I own a different home", "homeSetup": { "tenure": "other", "multipleHomes": "yes" } },
-              { "id": "no_home", "label": "No, I own no home", "homeSetup": { "tenure": "other", "multipleHomes": "no" } }
+              { "id": "own_one", "label": "I own it, just this one", "homeSetup": { "tenure": "own", "multipleHomes": "no" } },
+              { "id": "own_multiple", "label": "I own it, and I own others", "homeSetup": { "tenure": "own", "multipleHomes": "yes" } },
+              { "id": "rent_one", "label": "I rent it, and I own no other home", "homeSetup": { "tenure": "rent", "multipleHomes": "no" } },
+              { "id": "rent_own_other", "label": "I rent it, but I own another home", "homeSetup": { "tenure": "rent", "multipleHomes": "yes" } }
             ]
           },
           {
